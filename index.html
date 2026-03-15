@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Selamat Idul Fitri 1447 H</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #fef6f0;
+            --mint: #b5e5d8;
+            --peach: #f9c8b0;
+            --lavender: #d4c5f9;
+            --yellow: #fde9a2;
+            --rose: #f7b8c4;
+            --accent: #e8845a;
+            --accent2: #7c6fcd;
+            --text-dark: #3a2e2e;
+            --text-mid: #6b5050;
+            --text-soft: #9e8080;
+            --card-bg: #ffffff;
+            --header-bg: #f9c8b0;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: var(--bg);
+            background-image:
+                radial-gradient(circle at 10% 20%, #fde9a2 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, #d4c5f9 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, #f7b8c4 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Tajawal', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ── Floating bubbles background ── */
+        .bubbles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.35;
+            animation: floatBubble var(--d, 8s) ease-in-out infinite var(--delay, 0s);
+        }
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50%       { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* ── Lanterns ── */
+        .lanterns {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 10px;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .lantern {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: swing var(--sw, 4s) ease-in-out infinite;
+            transform-origin: top center;
+        }
+        .lantern-string { width: 1px; height: clamp(28px, 6vw, 48px); background: #d4a0a0; opacity: 0.7; }
+        .lantern-body {
+            width: clamp(16px, 4vw, 26px);
+            height: clamp(24px, 5.5vw, 38px);
+            background: radial-gradient(ellipse at 30% 30%, #f7b8c4, #f9c8b0, #f9a88a);
+            border-radius: 40% 40% 50% 50%;
+            box-shadow: 0 0 8px 3px rgba(249,168,138,0.4), inset 0 0 6px rgba(255,255,255,0.4);
+            position: relative;
+        }
+        .lantern-body::before, .lantern-body::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110%;
+            height: 2px;
+            background: #e8845a;
+            border-radius: 2px;
+            opacity: 0.7;
+        }
+        .lantern-body::before { top: 22%; }
+        .lantern-body::after  { top: 65%; }
+        .lantern-tassel { width: 2px; height: clamp(8px, 2.5vw, 14px); background: #e8845a; opacity: 0.6; }
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50%       { transform: rotate(5deg); }
+        }
+
+        /* ── Moon ── */
+        .moon {
+            position: fixed;
+            top: clamp(8px, 3vw, 18px);
+            right: clamp(14px, 4vw, 28px);
+            width: clamp(38px, 9vw, 60px);
+            height: clamp(38px, 9vw, 60px);
+            z-index: 1;
+            pointer-events: none;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+        .moon::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #fde9a2;
+            border-radius: 50%;
+            box-shadow: 0 0 16px 6px rgba(253,233,162,0.6);
+        }
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: -8%;
+            left: 14%;
+            width: 82%;
+            height: 82%;
+            background: var(--bg);
+            border-radius: 50%;
+        }
+        @keyframes moonGlow {
+            0%, 100% { filter: brightness(1); }
+            50%       { filter: brightness(1.15); }
+        }
+
+        /* ── Main ── */
+        #main {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: clamp(16px, 5vw, 32px);
+        }
+
+        /* ── Envelope ── */
+        #envelope {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding: clamp(28px, 7vw, 48px) clamp(32px, 8vw, 60px);
+            border: 2px solid rgba(232,132,90,0.35);
+            border-radius: 24px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(232,132,90,0.12);
+            transition: all 0.3s ease;
+            max-width: 340px;
+            width: 100%;
+            animation: floatUp 3s ease-in-out infinite;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        #envelope:hover, #envelope:active {
+            background: rgba(255,255,255,0.9);
+            border-color: var(--accent);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 14px 40px rgba(232,132,90,0.2);
+        }
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-8px); }
+        }
+        #envelope:hover { animation: none; }
+
+        .envelope-icon {
+            font-size: clamp(50px, 13vw, 76px);
+            line-height: 1;
+            filter: drop-shadow(0 4px 10px rgba(232,132,90,0.3));
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { filter: drop-shadow(0 4px 8px rgba(232,132,90,0.2)); }
+            50%       { filter: drop-shadow(0 4px 18px rgba(232,132,90,0.5)); }
+        }
+
+        .envelope-label {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(14px, 4vw, 18px);
+            color: var(--text-dark);
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+        .envelope-sublabel {
+            font-size: clamp(10px, 2.6vw, 12px);
+            color: var(--text-soft);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        /* ── Card ── */
+        #card {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 380px;
+            animation: cardReveal 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+        }
+        @keyframes cardReveal {
+            from { opacity: 0; transform: scale(0.75) translateY(28px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .card-inner {
+            background: var(--card-bg);
+            border-radius: 28px;
+            overflow: hidden;
+            width: 100%;
+            box-shadow: 0 16px 48px rgba(180,120,100,0.18), 0 0 0 1.5px rgba(232,132,90,0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(150deg, #f9c8b0 0%, #f7b8c4 50%, #d4c5f9 100%);
+            padding: clamp(26px, 7vw, 42px) clamp(20px, 5vw, 36px) clamp(28px, 6vw, 38px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='25' cy='25' r='2' fill='%23ffffff' fill-opacity='0.25'/%3E%3C/svg%3E");
+        }
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0; right: 0;
+            height: 32px;
+            background: var(--card-bg);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        .arabic-text {
+            font-family: 'Tajawal', serif;
+            font-size: clamp(24px, 7.5vw, 36px);
+            font-weight: 700;
+            color: #3a2e2e;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+        }
+        .arabic-small {
+            font-size: clamp(12px, 3vw, 15px);
+            color: #6b5050;
+            letter-spacing: 0.06em;
+            position: relative;
+            z-index: 1;
+        }
+        .year-badge {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 5px 16px;
+            border: 1.5px solid rgba(255,255,255,0.7);
+            background: rgba(255,255,255,0.4);
+            border-radius: 20px;
+            font-size: clamp(10px, 2.5vw, 12px);
+            color: var(--text-dark);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+
+        .card-body {
+            padding: clamp(22px, 6vw, 38px) clamp(20px, 6vw, 34px);
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .ornament {
+            font-size: clamp(16px, 4.5vw, 22px);
+            color: var(--accent);
+            opacity: 0.55;
+            margin-bottom: 14px;
+            letter-spacing: 10px;
+        }
+
+        .main-greeting {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(17px, 4.8vw, 23px);
+            color: var(--text-dark);
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+        .main-greeting em {
+            font-style: italic;
+            color: var(--accent);
+            font-size: 1.08em;
+        }
+
+        .divider {
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--peach), var(--rose), transparent);
+            margin: 0 auto 16px;
+            border-radius: 2px;
+        }
+
+        .sub-text {
+            font-size: clamp(12px, 3.2vw, 14px);
+            color: var(--text-mid);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .sender {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(14px, 4vw, 18px);
+            color: var(--accent2);
+            margin-top: 8px;
+        }
+        .sender::before { content: '— '; }
+
+        .card-footer {
+            padding: 13px;
+            text-align: center;
+            background: linear-gradient(180deg, #fff, #fef0ea);
+            border-top: 1px solid rgba(232,132,90,0.12);
+        }
+        .footer-text {
+            font-size: 10px;
+            color: var(--text-soft);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: clamp(10px, 3vw, 18px);
+            right: clamp(12px, 3vw, 20px);
+            font-size: clamp(9px, 2.2vw, 11px);
+            color: var(--text-soft);
+            opacity: 0.5;
+            letter-spacing: 0.1em;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bubbles" id="bubbles"></div>
+    <div class="moon"></div>
+    <div class="lanterns" id="lanterns"></div>
+
+    <div id="main">
+
+        <div id="envelope" onclick="openCard()" role="button" aria-label="Buka pesan Idul Fitri">
+            <div class="envelope-icon">✉️</div>
+            <div class="envelope-label">Kamu punya pesan spesial</div>
+            <div class="envelope-sublabel">Ketuk untuk membuka</div>
+        </div>
+
+        <div id="card">
+            <div class="card-inner">
+                <div class="card-header">
+                    <div class="arabic-text">عيد مبارك</div>
+                    <div class="arabic-small">Selamat Hari Raya Idul Fitri</div>
+                    <div class="year-badge">1447 Hijriyah · 2026 Masehi</div>
+                </div>
+                <div class="card-body">
+                    <div class="ornament">✦ ✦ ✦</div>
+                    <p class="main-greeting">
+                        <em>Minal Aidzin wal Faizin</em><br>
+                        Mohon Maaf Lahir &amp; Batin
+                    </p>
+                    <div class="divider"></div>
+                    <p class="sub-text">
+                        Semoga hari kemenangan ini membawa<br>
+                        kebahagiaan, keberkahan, dan kedamaian<br>
+                        bagi kita semua.
+                    </p>
+                    <div class="ornament" style="font-size:1.3em; margin-bottom:10px;">🌙</div>
+                    <p class="sender">Fuya &amp; Keluarga</p>
+                </div>
+                <div class="card-footer">
+                    <span class="footer-text">Taqabbalallahu minna wa minkum</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="watermark">by.fuya · 2026</div>
+
+    <script>
+        // Pastel bubbles
+        const colors = ['#fde9a2','#f7b8c4','#d4c5f9','#b5e5d8','#f9c8b0'];
+        const bubblesEl = document.getElementById('bubbles');
+        for (let i = 0; i < 18; i++) {
+            const b = document.createElement('div');
+            b.className = 'bubble';
+            const size = 30 + Math.random() * 80;
+            b.style.cssText = `
+                width: ${size}px; height: ${size}px;
+                background: ${colors[Math.floor(Math.random()*colors.length)]};
+                top: ${Math.random()*100}%;
+                left: ${Math.random()*100}%;
+                --d: ${6 + Math.random()*6}s;
+                --delay: ${-Math.random()*6}s;
+            `;
+            bubblesEl.appendChild(b);
+        }
+
+        // Lanterns
+        const lanternEl = document.getElementById('lanterns');
+        const count = window.innerWidth < 400 ? 4 : 6;
+        const delays = [0, 0.5, 1, 1.5, 0.8, 0.3];
+        const speeds  = [3.5, 4.2, 3.8, 4.5, 3.2, 4.0];
+        for (let i = 0; i < count; i++) {
+            lanternEl.innerHTML += `
+                <div class="lantern" style="--sw:${speeds[i]}s; animation-delay:${delays[i]}s">
+                    <div class="lantern-string"></div>
+                    <div class="lantern-body"></div>
+                    <div class="lantern-tassel"></div>
+                </div>`;
+        }
+
+        function openCard() {
+            document.getElementById('envelope').style.display = 'none';
+            document.getElementById('card').style.display = 'flex';
+
+            const pastel  = ['#f7b8c4','#fde9a2','#d4c5f9','#b5e5d8','#f9c8b0'];
+            const accent  = ['#e8845a','#7c6fcd','#f7b8c4','#fde9a2'];
+
+            confetti({ particleCount: 80, spread: 110, origin: { y: 0.5 }, colors: pastel, scalar: 1.2 });
+            setTimeout(() => confetti({ particleCount: 55, spread: 80, origin: { y: 0.4, x: 0.2 }, colors: accent, angle: 65 }), 200);
+            setTimeout(() => confetti({ particleCount: 55, spread: 80, origin: { y: 0.4, x: 0.8 }, colors: accent, angle: 115 }), 380);
+            setTimeout(() => confetti({ particleCount: 40, spread: 60, origin: { y: 0.3 }, colors: pastel, scalar: 0.85 }), 650);
+        }
+    </script>
+</body>
+</html>
